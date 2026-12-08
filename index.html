@@ -432,6 +432,7 @@ dialog::backdrop{background:rgba(10,5,2,.65)}
 .yt-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 #photoModal{max-width:min(640px,94vw)}
 .photo-dlg img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:var(--bg2)}
+.photo-dlg .photo-ini{width:180px;height:180px;border-radius:50%;margin:0 auto;background:var(--acc);display:grid;place-items:center;font:400 64px "Rye",serif;color:var(--paper)}
 .photo-dlg .photo-date{font:700 20px "Caveat",cursive;color:var(--mute);margin:6px 0 0}
 .photo-dlg .photo-desc{font-size:16px;line-height:1.55;white-space:pre-line;max-height:38vh;overflow:auto;margin:10px 0 0;padding-right:6px}
 #photoModal .row a{font:700 24px "Caveat",cursive;color:var(--red);text-decoration:none;border-bottom:3px solid var(--red)}
@@ -480,6 +481,7 @@ body.listening .selo{display:none}
 <dialog id="photoModal" aria-labelledby="photoTitle">
   <div class="dlg photo-dlg">
     <img id="photoImg" alt="">
+    <div id="photoIni" class="photo-ini" hidden></div>
     <h3 id="photoTitle">Foto do Instagram</h3>
     <p class="photo-date" id="photoDate"></p>
     <p class="photo-desc" id="photoDesc"></p>
@@ -643,7 +645,7 @@ const IG_FALLBACK=[['ver as fotos mais recentes','var(--acc)',-4],['no palco','v
 const renderPhotos=PH=>{window.__photos=PH;$('#polas').innerHTML=PH.map((p,i)=>{const bg=p.img?` style="background-image:url(${p.img});background-size:cover;background-position:center"`:'';
 return `<a class="pola" href="#" data-photo="${i}" title="${esc(p.caption||p.t)}" style="--c:${p.c||'var(--acc)'};--r:${p.r||0}deg"><i${bg}></i><span>${esc(p.t)}</span></a>`}).join('')+`<p class="note" style="width:100%;text-align:center"><a href="https://www.instagram.com/ovba.atibaia" target="_blank" rel="noopener">mais no Instagram @ovba.atibaia →</a></p>`};
 const photoDlg=$('#photoModal');
-const showPhotoModal=o=>{$('#photoImg').src=o.img||'';$('#photoImg').style.display=o.img?'block':'none';$('#photoTitle').textContent=o.title||'Foto';$('#photoDate').textContent=o.sub||'';$('#photoDesc').textContent=o.desc||'';const l=$('#photoLink');l.href=o.link||'https://www.instagram.com/ovba.atibaia';l.textContent=o.linkText||'ver no Instagram ↗';l.style.display=o.link?'':'none';try{photoDlg.showModal()}catch(e){photoDlg.setAttribute('open','')}};
+const showPhotoModal=o=>{$('#photoImg').src=o.img||'';$('#photoImg').style.display=o.img?'block':'none';const pi=$('#photoIni');if(o.img){pi.hidden=true}else{pi.hidden=false;pi.textContent=o.initials||''};$('#photoTitle').textContent=o.title||'Foto';$('#photoDate').textContent=o.sub||'';$('#photoDesc').textContent=o.desc||'';const l=$('#photoLink');l.href=o.link||'https://www.instagram.com/ovba.atibaia';l.textContent=o.linkText||'ver no Instagram ↗';l.style.display=o.link?'':'none';try{photoDlg.showModal()}catch(e){photoDlg.setAttribute('open','')}};
 const openPhoto=i=>{const ph=(window.__photos||[])[i];if(!ph)return;showPhotoModal({img:ph.img,title:ph.t,sub:ph.d?('publicado em '+ph.d):'',desc:ph.description||ph.caption||'',link:ph.url,linkText:'ver a publicação no Instagram ↗'})};
 document.addEventListener('click',e=>{const pola=e.target.closest('.pola');if(pola){e.preventDefault();openPhoto(+pola.dataset.photo)}});
 $('#photoClose').addEventListener('click',()=>photoDlg.close());
@@ -666,9 +668,9 @@ fetch(`data/events.json?v=${DATA_V}`).then(r=>{if(!r.ok)throw 0;return r.json()}
 /* ===== Integrantes (do site original: data/members.json) ===== */
 const thumb=u=>(u||'').replace('=w1280','=w400');
 const initials=n=>n.split(' ').map(w=>w[0]).filter(Boolean).slice(0,2).join('').toUpperCase();
-const renderMembers=M=>{window.__members=M;$('#memgrid').innerHTML=M.map((m,i)=>`<button type="button" class="mem" data-mem="${i}"><span class="ph"><i class="ini">${esc(initials(m.name))}</i><img src="${thumb(m.img)}" alt="Foto de ${esc(m.name)}" loading="lazy" onerror="this.remove()"></span><b>${esc(m.name)}</b><span>${esc(m.role||'')}</span></button>`).join('')};
+const renderMembers=M=>{window.__members=M;$('#memgrid').innerHTML=M.map((m,i)=>`<button type="button" class="mem" data-mem="${i}"><span class="ph"><i class="ini">${esc(initials(m.name))}</i></span><b>${esc(m.name)}</b><span>${esc(m.role||'')}</span></button>`).join('')};
 fetch(`data/members.json?v=${DATA_V}`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>renderMembers(j.members||[])).catch(()=>{$('#memgrid').innerHTML='<p class="note">Não foi possível carregar as fotos agora — <a href="https://www.ovba.com.br/integrantes" target="_blank" rel="noopener">ver os integrantes no site original ↗</a></p>'});
-document.addEventListener('click',e=>{const mb=e.target.closest('.mem');if(mb){const m=(window.__members||[])[+mb.dataset.mem];if(m)showPhotoModal({img:m.img,title:m.name,sub:m.role||'',desc:'',link:m.instagram||'',linkText:m.instagram?'ver no Instagram ↗':''})}});
+document.addEventListener('click',e=>{const mb=e.target.closest('.mem');if(mb){const m=(window.__members||[])[+mb.dataset.mem];if(m)showPhotoModal({img:'',initials:initials(m.name),title:m.name,sub:m.role||'',desc:'',link:m.instagram||'',linkText:m.instagram?'ver no Instagram ↗':''})}});
 
 /* ===== Carimbos ===== */
 const CAR=[['PONTO DE CULTURA · ATIBAIA SP ·','PONTO','var(--red)',-8],['UTILIDADE PÚBLICA · LEI 15.987/2015 ·','U.P.','var(--blue)',6],['PRÊMIO INEZITA BARROSO ·','2023','var(--green)',-4],['PROAC · ALDIR BLANC · PNCV ·','EDITAIS','var(--acc)',9]];
