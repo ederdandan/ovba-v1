@@ -103,7 +103,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
 [data-skin=editorial] .hero h1{font-weight:900;text-transform:uppercase;letter-spacing:-.04em}
 .hero h1 span{display:block}.hero h1 .s{color:var(--acc)}
 .side{writing-mode:vertical-rl;transform:rotate(180deg);font:700 15px/1 var(--fb);letter-spacing:.12em;color:var(--mute)}
-.strum{position:relative;height:clamp(200px,34vh,320px);margin-top:20px;touch-action:pan-y;cursor:crosshair}
+.strum{position:relative;height:clamp(200px,34vh,320px);margin-top:20px;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .strum svg{position:absolute;inset:0;width:100%;height:100%}
 .strum path{fill:none;vector-effect:non-scaling-stroke}
 .hint{position:absolute;left:max(5vw,18px);top:-6px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
@@ -443,11 +443,19 @@ sndBtn.addEventListener('click',e=>{e.stopPropagation();if(on){on=false;sndBtn.t
 let running=false;
 const loop=()=>{running=false;for(let i=0;i<ST.length;i++){const s=ST[i];if(s.amp>.05){s.t+=1;s.amp*=.93;const o=s.amp*Math.sin(s.t*1.9);paths[i].setAttribute('d',`M0 ${s.y}Q500 ${s.y+o*2} 1000 ${s.y}`);running=true}else if(s.amp){s.amp=0;paths[i].setAttribute('d',`M0 ${s.y}H1000`)}}if(running)requestAnimationFrame(loop)};
 const pluck=(i,dir)=>{const s=ST[i];s.amp=14;s.t=dir>0?0:1.6;sound(s.f);if(!running){running=true;requestAnimationFrame(loop)}};
-let py=null;
+let py=null,dragging=false;
 const vy=e=>{const r=svg.getBoundingClientRect();return (e.clientY-r.top)/r.height*300};
-strum.addEventListener('pointermove',e=>{const y=vy(e);if(py!==null){const lo=Math.min(py,y),hi=Math.max(py,y);ST.forEach((s,i)=>{if(s.y>lo&&s.y<=hi)pluck(i,y-py)})}py=y});
-strum.addEventListener('pointerleave',()=>py=null);
-strum.addEventListener('pointerdown',e=>{if(!on&&!ctx)enable();const y=vy(e);let best=0,d=1e9;ST.forEach((s,i)=>{const dd=Math.abs(s.y-y);if(dd<d){d=dd;best=i}});if(d<30)pluck(best,1);py=y});
+/* Dedilhar: no celular o gesto vertical era roubado pela rolagem (touch-action:pan-y),
+   então o navegador cancelava o arrastar e só o toque em cada corda (pointerdown) funcionava.
+   Agora touch-action:none + captura do ponteiro: com o dedo pressionado, cada corda
+   cruzada toca; no computador continua funcionando só de passar o mouse. */
+const strumAt=y=>{if(py===null){py=y;return}const lo=Math.min(py,y),hi=Math.max(py,y);ST.forEach((s,i)=>{if(s.y>=lo&&s.y<=hi)pluck(i,y-py)});py=y};
+strum.addEventListener('pointerdown',e=>{e.preventDefault();if(!on&&!ctx)enable();try{strum.setPointerCapture(e.pointerId)}catch(err){}dragging=true;const y=vy(e);let best=0,d=1e9;ST.forEach((s,i)=>{const dd=Math.abs(s.y-y);if(dd<d){d=dd;best=i}});if(d<30)pluck(best,1);py=y});
+strum.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'&&!dragging)return;if(e.cancelable)e.preventDefault();strumAt(vy(e))});
+const endStrum=()=>{dragging=false;py=null};
+strum.addEventListener('pointerup',endStrum);
+strum.addEventListener('pointercancel',endStrum);
+strum.addEventListener('pointerleave',()=>{if(!dragging)py=null});
 
 /* ===== Varal de cordel ===== */
 const ico={
