@@ -42,6 +42,14 @@ Single-file (`index.html`) + dados em `data/`, pronto para GitHub Pages.
   a descrição completa do post e, no rodapé, o link “ver a publicação no
   Instagram ↗”. Descrições completas em `data/photos.json` (campo
   `description`), conferidas nos posts em 08/12/2026.
+- Integrantes: seção “Quem faz a OVBA” com os 23 membros do site original
+  (`data/members.json`, conferido em 08/12/2026), miniaturas que abrem no
+  modal com foto grande, função e link do Instagram do integrante. As fotos
+  são carregadas direto do servidor do Google Sites (hotlink das URLs
+  lh7-us.googleusercontent.com) — o download direto é bloqueado pelo Google
+  (403), por isso não há cópia local. Se uma foto falhar, aparece as
+  iniciais do nome. Atenção: a foto de Bruno Papini já está quebrada no
+  site original, e a de Silvia Cintra é um avatar genérico.
 - Fotos: `index.html` lê `data/photos.json`, já preenchido com os 4 posts
   mais recentes do @ovba.atibaia conferidos em 08/12/2026 —
   ver “Instagram” abaixo.
