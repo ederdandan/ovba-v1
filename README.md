@@ -34,6 +34,14 @@ Single-file (`index.html`) + dados em `data/`, pronto para GitHub Pages.
   `assets/instagram/` e adicione uma entrada no início de
   `data/events.json`. Hoje só há 1 futuro: Violerim, 18/12/2026 às 09h,
   na EMEF Rita Lourdes Cardoso de Almeida Alvim (São Roque, Atibaia).
+- Versão no menu: rodapé do programa (MENU) mostra “Versão 1.7 · publicada
+  em 08/12/2026” — serve para identificar qual publicação a pessoa está
+  vendo quando reportar um problema (e se mostrar versão antiga, é cache
+  do celular/navegador).
+- Fotos do Instagram: clicar numa polaroid abre um modal com a foto grande,
+  a descrição completa do post e, no rodapé, o link “ver a publicação no
+  Instagram ↗”. Descrições completas em `data/photos.json` (campo
+  `description`), conferidas nos posts em 08/12/2026.
 - Fotos: `index.html` lê `data/photos.json`, já preenchido com os 4 posts
   mais recentes do @ovba.atibaia conferidos em 08/12/2026 —
   ver “Instagram” abaixo.
