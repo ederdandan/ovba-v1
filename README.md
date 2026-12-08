@@ -25,6 +25,15 @@ Single-file (`index.html`) + dados em `data/`, pronto para GitHub Pages.
   (A− / A+, salvo no aparelho).
 - Fotos: `data/photos.json` e `data/videos.json` são buscados com
   `?v=20261208e` para o celular não servir a versão antiga em cache.
+- Próximos eventos: seção “Onde a viola vai tocar”, preenchida a partir
+  do Instagram (`data/events.json`). Cada evento vem de um post do
+  @ovba.atibaia, com data, hora, local, cartaz e link do post. O site
+  mostra só os eventos futuros, em ordem, com “faltam N dias”, e esconde
+  os passados sozinho. Para adicionar um evento novo: copie data, hora,
+  local e link do post do Instagram, salve a imagem do cartaz em
+  `assets/instagram/` e adicione uma entrada no início de
+  `data/events.json`. Hoje só há 1 futuro: Violerim, 18/12/2026 às 09h,
+  na EMEF Rita Lourdes Cardoso de Almeida Alvim (São Roque, Atibaia).
 - Fotos: `index.html` lê `data/photos.json`, já preenchido com os 4 posts
   mais recentes do @ovba.atibaia conferidos em 08/12/2026 —
   ver “Instagram” abaixo.
