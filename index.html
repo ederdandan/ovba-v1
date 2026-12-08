@@ -401,6 +401,11 @@ dialog::backdrop{background:rgba(10,5,2,.65)}
 .dlg button{background:none;border:0;border-bottom:3px solid var(--red);color:var(--red);font:700 26px "Caveat",cursive;cursor:pointer;min-height:44px}
 .yt-wrap{position:relative;aspect-ratio:16/9;background:#000;margin-top:6px}
 .yt-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#photoModal{max-width:min(640px,94vw)}
+.photo-dlg img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:var(--bg2)}
+.photo-dlg .photo-date{font:700 20px "Caveat",cursive;color:var(--mute);margin:6px 0 0}
+.photo-dlg .photo-desc{font-size:16px;line-height:1.55;white-space:pre-line;max-height:38vh;overflow:auto;margin:10px 0 0;padding-right:6px}
+#photoModal .row a{font:700 24px "Caveat",cursive;color:var(--red);text-decoration:none;border-bottom:3px solid var(--red)}
 #ytModal{max-width:min(860px,94vw)}
 #ytModal .row a{font:700 24px "Caveat",cursive;color:var(--red);text-decoration:none;border-bottom:3px solid var(--red)}
 #audioBar{position:fixed;left:0;right:0;bottom:0;z-index:75;background:var(--paper);color:var(--pink);display:flex;flex-direction:column;gap:8px;padding:12px max(14px,4vw) calc(12px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.35)}
@@ -441,6 +446,15 @@ body.listening .selo{display:none}
     <h3 id="ytTitle">Assistir no YouTube</h3>
     <div class="yt-wrap"><iframe id="ytFrame" title="Vídeo do YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
     <div class="row"><button type="button" id="ytListen">só ouvir em segundo plano</button><a id="ytOpen" href="https://www.youtube.com/@ovba.atibaia" target="_blank" rel="noopener">abrir no YouTube ↗</a><button type="button" id="ytClose">fechar</button></div>
+  </div>
+</dialog>
+<dialog id="photoModal" aria-labelledby="photoTitle">
+  <div class="dlg photo-dlg">
+    <img id="photoImg" alt="">
+    <h3 id="photoTitle">Foto do Instagram</h3>
+    <p class="photo-date" id="photoDate"></p>
+    <p class="photo-desc" id="photoDesc"></p>
+    <div class="row"><a id="photoLink" href="https://www.instagram.com/ovba.atibaia" target="_blank" rel="noopener">ver a publicação no Instagram ↗</a><button type="button" id="photoClose">fechar</button></div>
   </div>
 </dialog>
 <div id="audioBar" hidden>
@@ -591,14 +605,20 @@ $('#lado').addEventListener('click',e=>{const b=e.target.closest('.play');if(!b)
    que lê o RSS público do YouTube e grava data/videos.json. Sem chave de API. */
 const VIDEOS_FALLBACK=[{id:'2qXk-Lxwx4s',t:'A Barata Diz que Tem | Violerim | Projeto Culturando OVBA',d:'2026-07-01'},{id:'GOCaVJFZgdM',t:'Peixe Vivo | Violerim | Projeto Culturando OVBA',d:'2026-07-01'},{id:'cWKjmMRLLlE',t:'Andorinha Preta | Violerim | Projeto Culturando OVBA',d:'2026-06-30'},{id:'33-WmsDl0rs',t:'Estória da Coca (Abóbora) | Violerim | Projeto Culturando OVBA',d:'2026-06-30'}];
 const renderVideos=VIDEOS=>{window.__latest=VIDEOS;$('#quadros').innerHTML=VIDEOS.map(v=>{const u='https://www.youtube.com/watch?v='+encodeURIComponent(v.id);const bg=` style="background-image:url(https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg)"`;return `<a class="quadro yt-link" href="${u}" data-yt="${esc(v.id)}" data-yt-title="${esc(v.t)}"${bg}><span>${esc(v.t)}</span></a>`}).join('')};
-const DATA_V='20261208e';
+const DATA_V='20261208f';
 fetch(`data/videos.json?v=${DATA_V}`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>renderVideos((j.videos||[]).slice(0,4))).catch(()=>renderVideos(VIDEOS_FALLBACK));
 /* FOTOS: o Instagram não tem feed público sem token. data/photos.json é atualizado
    manualmente (ou pela Action, quando houver token do Meta — ver README). Sem ele,
    os cartões abaixo levam ao perfil, onde estão as fotos mais recentes. */
 const IG_FALLBACK=[['ver as fotos mais recentes','var(--acc)',-4],['no palco','var(--red)',3],['oficina','var(--green)',-2],['bastidores','var(--blue)',4]];
-const renderPhotos=PH=>{$('#polas').innerHTML=PH.map(p=>{const u=p.url||'https://www.instagram.com/ovba.atibaia';const bg=p.img?` style="background-image:url(${p.img});background-size:cover;background-position:center"`:'';return `<a class="pola" href="${u}" target="_blank" rel="noopener" title="${esc(p.caption||p.t)}" style="--c:${p.c||'var(--acc)'};--r:${p.r||0}deg"><i${bg}></i><span>${esc(p.t)}</span></a>`}).join('')+`<p class="note" style="width:100%;text-align:center"><a href="https://www.instagram.com/ovba.atibaia" target="_blank" rel="noopener">mais no Instagram @ovba.atibaia →</a></p>`};
-fetch(`data/photos.json?v=${DATA_V}`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{const ph=(j.photos||[]).map((x,i)=>({t:x.title||x.caption||'ver no Instagram',caption:x.caption||'',url:x.url,img:x.img,c:['var(--acc)','var(--red)','var(--green)','var(--blue)'][i%4],r:[-4,3,-2,4][i%4]}));renderPhotos(ph.length?ph:IG_FALLBACK.map(([t,c,r])=>({t,c,r})))}).catch(()=>renderPhotos(IG_FALLBACK.map(([t,c,r])=>({t,c,r}))));
+const renderPhotos=PH=>{window.__photos=PH;$('#polas').innerHTML=PH.map((p,i)=>{const bg=p.img?` style="background-image:url(${p.img});background-size:cover;background-position:center"`:'';
+return `<a class="pola" href="#" data-photo="${i}" title="${esc(p.caption||p.t)}" style="--c:${p.c||'var(--acc)'};--r:${p.r||0}deg"><i${bg}></i><span>${esc(p.t)}</span></a>`}).join('')+`<p class="note" style="width:100%;text-align:center"><a href="https://www.instagram.com/ovba.atibaia" target="_blank" rel="noopener">mais no Instagram @ovba.atibaia →</a></p>`};
+const photoDlg=$('#photoModal');
+const openPhoto=i=>{const ph=(window.__photos||[])[i];if(!ph)return;$('#photoImg').src=ph.img||'';$('#photoImg').style.display=ph.img?'block':'none';$('#photoTitle').textContent=ph.t||'Foto do Instagram';$('#photoDate').textContent=ph.d?('publicado em '+ph.d):'';$('#photoDesc').textContent=ph.description||ph.caption||'';$('#photoLink').href=ph.url||'https://www.instagram.com/ovba.atibaia';try{photoDlg.showModal()}catch(e){photoDlg.setAttribute('open','')}};
+document.addEventListener('click',e=>{const pola=e.target.closest('.pola');if(pola){e.preventDefault();openPhoto(+pola.dataset.photo)}});
+$('#photoClose').addEventListener('click',()=>photoDlg.close());
+photoDlg.addEventListener('click',e=>{if(e.target===photoDlg)photoDlg.close()});
+fetch(`data/photos.json?v=${DATA_V}`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{const ph=(j.photos||[]).map((x,i)=>({t:x.title||x.caption||'ver no Instagram',caption:x.caption||'',description:x.description||'',url:x.url,img:x.img,d:x.d,c:['var(--acc)','var(--red)','var(--green)','var(--blue)'][i%4],r:[-4,3,-2,4][i%4]}));renderPhotos(ph.length?ph:IG_FALLBACK.map(([t,c,r])=>({t,c,r})))}).catch(()=>renderPhotos(IG_FALLBACK.map(([t,c,r])=>({t,c,r}))));
 
 /* ===== Agenda em lambe-lambe: edite aqui (AAAA-MM-DD) ===== */
 const AGENDA=[]; // Preencha aqui as datas reais (AAAA-MM-DD) quando confirmadas
