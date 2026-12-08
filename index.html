@@ -221,11 +221,12 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
       <h2>O som de dezenas de violas juntas</h2>
       <p>O espetáculo <b>“À Nossa Moda”</b> percorre a música popular brasileira com a viola caipira como protagonista, em cerca de uma hora de concerto.</p>
       <div class="lado" id="lado"></div>
-      <p style="margin-top:18px"><a class="cta-hand" href="https://www.youtube.com/watch_videos?video_ids=T60h0uPkyj8,Rv6NHtDzlb8,TvY7ljKq22U,aup_ZeTHtcI,sANzim7D_oI,lpGGNA6_920,ywtftEOzSME,SWtjTkixv5M" target="_blank" rel="noopener">ouvir todas no YouTube &rarr;</a></p>
+      <p style="margin-top:18px"><a class="cta-hand" href="https://www.youtube.com/watch_videos?video_ids=T60h0uPkyj8,Rv6NHtDzlb8,TvY7ljKq22U,aup_ZeTHtcI,sANzim7D_oI,lpGGNA6_920,ywtftEOzSME,SWtjTkixv5M" id="listenAll" data-yt-playlist="T60h0uPkyj8,Rv6NHtDzlb8,TvY7ljKq22U,aup_ZeTHtcI,sANzim7D_oI,lpGGNA6_920,ywtftEOzSME,SWtjTkixv5M">ouvir todas no YouTube &rarr;</a></p>
       <p class="note" style="margin-top:8px">A pr&eacute;via de 30s &eacute; uma vers&atilde;o de refer&ecirc;ncia do artista original (Apple Music), n&atilde;o uma grava&ccedil;&atilde;o da OVBA &mdash; a OVBA toca essas m&uacute;sicas ao vivo no &ldquo;&Agrave; Nossa Moda&rdquo;.</p>
     </div>
   </div>
   <div class="filme" aria-label="Vídeos no YouTube"><div class="quadros" id="quadros"></div></div>
+  <p style="text-align:center;margin-top:16px"><a class="cta-hand" href="#" id="listenLatest" style="color:var(--acc);border-color:var(--acc)">▶ só ouvir as últimas do YouTube</a></p>
   <div class="polas" id="polas"></div>
 </section>
 
@@ -371,6 +372,19 @@ dialog::backdrop{background:rgba(10,5,2,.65)}
 #releaseTxt{white-space:pre-wrap;font-size:16px;max-height:52vh;overflow:auto}
 .dlg .row{display:flex;gap:24px;margin-top:16px}
 .dlg button{background:none;border:0;border-bottom:3px solid var(--red);color:var(--red);font:700 26px "Caveat",cursive;cursor:pointer;min-height:44px}
+.yt-wrap{position:relative;aspect-ratio:16/9;background:#000;margin-top:6px}
+.yt-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#ytModal{max-width:min(860px,94vw)}
+#ytModal .row a{font:700 24px "Caveat",cursive;color:var(--red);text-decoration:none;border-bottom:3px solid var(--red)}
+#audioBar{position:fixed;left:0;right:0;bottom:0;z-index:75;background:var(--paper);color:var(--pink);display:flex;gap:12px;align-items:center;padding:10px max(14px,4vw);box-shadow:0 -8px 30px rgba(0,0,0,.35)}
+#audioBar[hidden]{display:none}
+#audioPlayer{flex:none;width:96px;height:54px;background:#000}
+#audioPlayer iframe{width:100%;height:100%;border:0}
+.ab-info{flex:1;min-width:0}
+.ab-info b{display:block;font:700 20px/1.2 "Caveat",cursive;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ab-info span{font-size:13px;color:var(--mute)}
+#audioBar button{flex:none;background:none;border:0;border-bottom:2px solid var(--red);color:var(--red);font:700 20px "Caveat",cursive;cursor:pointer;min-height:44px;padding:2px 4px}
+body.listening .selo{bottom:88px}
 </style>
 <footer class="bis" id="contato" data-act="Bis!">
   <p class="hand" style="color:#e9cfa0">Fim do programa. Mas o público pede…</p>
@@ -390,6 +404,21 @@ dialog::backdrop{background:rgba(10,5,2,.65)}
   <span class="core"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></span>
 </a>
 
+<dialog id="ytModal" aria-labelledby="ytTitle">
+  <div class="dlg">
+    <h3 id="ytTitle">Assistir no YouTube</h3>
+    <div class="yt-wrap"><iframe id="ytFrame" title="Vídeo do YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+    <div class="row"><button type="button" id="ytListen">só ouvir em segundo plano</button><a id="ytOpen" href="https://www.youtube.com/@ovba.atibaia" target="_blank" rel="noopener">abrir no YouTube ↗</a><button type="button" id="ytClose">fechar</button></div>
+  </div>
+</dialog>
+<div id="audioBar" hidden>
+  <div id="audioPlayer"></div>
+  <div class="ab-info"><b id="audioTitle">OVBA no YouTube</b><span>últimas publicações · só ouvir</span></div>
+  <button type="button" id="audioToggle" aria-label="Pausar ou continuar">❚❚</button>
+  <button type="button" id="audioNext">próxima →</button>
+  <button type="button" id="audioWatch">ver vídeo</button>
+  <button type="button" id="audioClose" aria-label="Parar e fechar">×</button>
+</div>
 <dialog id="release" aria-labelledby="relTitle">
   <div class="dlg">
     <h3 id="relTitle">Release oficial</h3>
@@ -514,18 +543,18 @@ const PREV=[
  {pv:'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/31/bc/c7/31bcc7db-613f-5f74-c3d1-8777039c64c3/mzaf_10998847745570208253.plus.aac.p.m4a',yt:'lpGGNA6_920',by:'Pardinho & Tião Carreiro'},
  {pv:'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d0/9f/cf/d09fcf98-00ff-2798-b136-ffe4d7068d70/mzaf_5483815002250346692.plus.aac.p.m4a',yt:'ywtftEOzSME',by:'Tião Carreiro'},
  {pv:'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b7/7e/d3/b77ed3f1-6f45-057b-92b2-a0d5635844f4/mzaf_7246691027165483061.plus.aac.p.m4a',yt:'SWtjTkixv5M',by:'Almir Sater'}];
-const side=(n,arr,off)=>`<div><h3>Lado ${n}</h3><ol>${arr.map(([t,a],k)=>{const i=off+k,p=PREV[i];return `<li>${esc(t)}<span>${esc(a)}</span><span class="acts"><button class="play" data-i="${i}" aria-pressed="false" aria-label="Ouvir prévia de 30 segundos de ${esc(t)}, por ${esc(p.by)}">▶ ouvir 30s</button><a href="https://www.youtube.com/watch?v=${p.yt}" target="_blank" rel="noopener">YouTube ↗</a></span></li>`}).join('')}</ol></div>`;
+const side=(n,arr,off)=>`<div><h3>Lado ${n}</h3><ol>${arr.map(([t,a],k)=>{const i=off+k,p=PREV[i];return `<li>${esc(t)}<span>${esc(a)}</span><span class="acts"><button class="play" data-i="${i}" aria-pressed="false" aria-label="Ouvir prévia de 30 segundos de ${esc(t)}, por ${esc(p.by)}">▶ ouvir 30s</button><a href="https://www.youtube.com/watch?v=${p.yt}" class="yt-link" data-yt="${p.yt}">YouTube ↗</a></span></li>`}).join('')}</ol></div>`;
 $('#lado').innerHTML=side('A',REP.slice(0,4),0)+side('B',REP.slice(4),4);
 const previewAudio=new Audio();previewAudio.preload='none';let playingIdx=-1;
 const resetPlayBtns=()=>$$('.play').forEach(b=>{b.setAttribute('aria-pressed','false');b.textContent='▶ ouvir 30s'});
 const stopPreview=()=>{previewAudio.pause();playingIdx=-1;resetPlayBtns()};
 previewAudio.addEventListener('ended',stopPreview);
 previewAudio.addEventListener('timeupdate',()=>{if(previewAudio.currentTime>=30)stopPreview()});
-$('#lado').addEventListener('click',e=>{const b=e.target.closest('.play');if(!b)return;const i=+b.dataset.i;if(playingIdx===i){stopPreview();return}stopPreview();previewAudio.src=PREV[i].pv;previewAudio.play().then(()=>{playingIdx=i;b.setAttribute('aria-pressed','true');b.textContent='❚❚ tocando…'}).catch(()=>{b.textContent='prévia indisponível';setTimeout(resetPlayBtns,2500)})});
+$('#lado').addEventListener('click',e=>{const b=e.target.closest('.play');if(!b)return;const i=+b.dataset.i;if(playingIdx===i){stopPreview();return}stopPreview();if(window.__pauseYt)window.__pauseYt();previewAudio.src=PREV[i].pv;previewAudio.play().then(()=>{playingIdx=i;b.setAttribute('aria-pressed','true');b.textContent='❚❚ tocando…'}).catch(()=>{b.textContent='prévia indisponível';setTimeout(resetPlayBtns,2500)})});
 /* VIDEOS: últimos vídeos do canal, atualizados todo dia pela Action .github/workflows/update-videos.yml
    que lê o RSS público do YouTube e grava data/videos.json. Sem chave de API. */
 const VIDEOS_FALLBACK=[{id:'2qXk-Lxwx4s',t:'A Barata Diz que Tem | Violerim | Projeto Culturando OVBA',d:'2026-07-01'},{id:'GOCaVJFZgdM',t:'Peixe Vivo | Violerim | Projeto Culturando OVBA',d:'2026-07-01'},{id:'cWKjmMRLLlE',t:'Andorinha Preta | Violerim | Projeto Culturando OVBA',d:'2026-06-30'},{id:'33-WmsDl0rs',t:'Estória da Coca (Abóbora) | Violerim | Projeto Culturando OVBA',d:'2026-06-30'}];
-const renderVideos=VIDEOS=>{$('#quadros').innerHTML=VIDEOS.map(v=>{const u='https://www.youtube.com/watch?v='+encodeURIComponent(v.id);const bg=` style="background-image:url(https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg)"`;return `<a class="quadro" href="${u}" target="_blank" rel="noopener"${bg}><span>${esc(v.t)}</span></a>`}).join('')};
+const renderVideos=VIDEOS=>{window.__latest=VIDEOS;$('#quadros').innerHTML=VIDEOS.map(v=>{const u='https://www.youtube.com/watch?v='+encodeURIComponent(v.id);const bg=` style="background-image:url(https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg)"`;return `<a class="quadro yt-link" href="${u}" data-yt="${esc(v.id)}" data-yt-title="${esc(v.t)}"${bg}><span>${esc(v.t)}</span></a>`}).join('')};
 const DATA_V='20261208e';
 fetch(`data/videos.json?v=${DATA_V}`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>renderVideos((j.videos||[]).slice(0,4))).catch(()=>renderVideos(VIDEOS_FALLBACK));
 /* FOTOS: o Instagram não tem feed público sem token. data/photos.json é atualizado
@@ -561,6 +590,26 @@ const dlg=$('#release');
 $('#openRelease').addEventListener('click',()=>{try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}});
 $('#closeRel').addEventListener('click',()=>dlg.close());
 $('#copyRel').addEventListener('click',async ev=>{const b=ev.currentTarget;try{await navigator.clipboard.writeText($('#releaseTxt').textContent);b.textContent='copiado ✓'}catch(e){b.textContent='selecione e copie o texto'}setTimeout(()=>b.textContent='copiar release',2500)});
+
+/* ===== YouTube em modal + só ouvir as últimas ===== */
+const ytDlg=$('#ytModal'),ytFrame=$('#ytFrame');
+let ytCurrent={ids:[],titles:[],idx:0};
+const ytEmbed=ids=>{const f=ids[0],rest=ids.slice(1);return 'https://www.youtube-nocookie.com/embed/'+f+'?autoplay=1&rel=0'+(rest.length?'&playlist='+rest.join(','):'')};
+const openYtModal=(ids,titles,idx=0)=>{stopPreview();if(ytPlayer)ytPlayer.pauseVideo();ytCurrent={ids,titles,idx};$('#ytTitle').textContent=titles[idx]||'Assistir no YouTube';$('#ytOpen').href=ids.length>1?'https://www.youtube.com/watch_videos?video_ids='+ids.join(','):'https://www.youtube.com/watch?v='+ids[idx];ytFrame.src=ytEmbed(ids.slice(idx).concat(ids.slice(0,idx)));try{ytDlg.showModal()}catch(e){ytDlg.setAttribute('open','')}};
+const closeYtModal=()=>{ytFrame.src='';if(ytDlg.open)ytDlg.close()};
+$('#ytClose').addEventListener('click',closeYtModal);
+ytDlg.addEventListener('click',e=>{if(e.target===ytDlg)closeYtModal()});
+ytDlg.addEventListener('close',()=>{ytFrame.src=''});
+let ytApiPromise=null,ytPlayer=null;
+const loadYtApi=()=>{if(window.YT&&window.YT.Player)return Promise.resolve(true);if(ytApiPromise)return ytApiPromise;ytApiPromise=new Promise(res=>{const to=setTimeout(()=>res(false),6000);window.onYouTubeIframeAPIReady=()=>{clearTimeout(to);res(true)};const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{clearTimeout(to);res(false)};document.head.appendChild(s)});return ytApiPromise};
+window.__pauseYt=()=>{if(ytPlayer)ytPlayer.pauseVideo()};
+const startAudio=async(ids,titles,idx)=>{stopPreview();closeYtModal();document.body.classList.add('listening');$('#audioBar').hidden=false;$('#audioTitle').textContent=titles[idx]||'OVBA no YouTube';$('#audioToggle').textContent='❚❚';const ok=await loadYtApi();if(ok&&window.YT&&window.YT.Player){if(ytPlayer){ytPlayer.loadPlaylist(ids,idx)}else{ytPlayer=new YT.Player('audioPlayer',{height:'54',width:'96',videoId:ids[idx],playerVars:{autoplay:1,rel:0,modestbranding:1,playsinline:1},events:{onReady:ev=>ev.target.playVideo(),onStateChange:ev=>{if(ev.data===YT.PlayerState.PLAYING){$('#audioToggle').textContent='❚❚';const d=ytPlayer.getVideoData();if(d&&d.title)$('#audioTitle').textContent=d.title}if(ev.data===YT.PlayerState.PAUSED)$('#audioToggle').textContent='▶'}}})}}else{$('#audioPlayer').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+ids[idx]+'?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>'}};
+$('#ytListen').addEventListener('click',()=>startAudio(ytCurrent.ids,ytCurrent.titles,ytCurrent.idx));
+$('#audioToggle').addEventListener('click',()=>{if(!ytPlayer)return;if(ytPlayer.getPlayerState()===YT.PlayerState.PLAYING)ytPlayer.pauseVideo();else ytPlayer.playVideo()});
+$('#audioNext').addEventListener('click',()=>{if(ytPlayer)ytPlayer.nextVideo()});
+$('#audioWatch').addEventListener('click',()=>{if(!ytPlayer)return;const d=ytPlayer.getVideoData();if(d&&d.video_id)openYtModal([d.video_id],[d.title||'Assistir no YouTube'],0)});
+$('#audioClose').addEventListener('click',()=>{if(ytPlayer)ytPlayer.stopVideo();$('#audioBar').hidden=true;document.body.classList.remove('listening')});
+document.addEventListener('click',e=>{const a=e.target.closest('a.yt-link');if(a){e.preventDefault();openYtModal([a.dataset.yt],[a.dataset.ytTitle||a.textContent.trim()],0);return}const all=e.target.closest('#listenAll');if(all){e.preventDefault();openYtModal(all.dataset.ytPlaylist.split(','),REP.map(r=>r[0]),0);return}const latest=e.target.closest('#listenLatest');if(latest){e.preventDefault();const vids=(window.__latest&&window.__latest.length?window.__latest:VIDEOS_FALLBACK);startAudio(vids.map(v=>v.id),vids.map(v=>v.t),0)}});
 
 $('#yr').textContent=new Date().getFullYear();
 bindWA();
