@@ -13,24 +13,24 @@ Single-file (`index.html`) + dados em `data/`, pronto para GitHub Pages.
 - Vídeos: `index.html` lê `data/videos.json` e mostra os 4 últimos vídeos
   do canal. Se o JSON falhar, usa os 4 últimos reais como reserva
   (Violerim / Projeto Culturando OVBA, jul/2026).
-- Fotos: `index.html` lê `data/photos.json`. Sem fotos reais ainda —
+- Fotos: `index.html` lê `data/photos.json`, já preenchido com os 4 posts
+  mais recentes do @ovba.atibaia conferidos em 08/12/2026 —
   ver “Instagram” abaixo.
 
-## Publicar no GitHub Pages
+## Publicado
 
-Repo esperado: `ederdandan/ovba-v1` — **em 08/12/2026 ele não existia
-na conta ederdandan (conferido via `gh repo list`, 56 repos, nenhum
-`ovba-v1`) e `ederdandan.github.io/ovba-v1/` retornava 404.** Antes de
-subir, confirme o nome do repo ou crie-o; depois:
-
-```bash
-cd ovba-v1
-git init && git add . && git commit -m "Site OVBA v1"
-git branch -M main
-git remote add origin https://github.com/ederdandan/ovba-v1.git
-git push -u origin main
-# Settings > Pages > Deploy from a branch > main / (root)
-```
+- Repo: https://github.com/ederdandan/ovba-v1
+- Site no ar: https://ederdandan.github.io/ovba-v1/ — conferido em 08/12/2026,
+  HTTP 200, `data/videos.json` e `data/photos.json` retornando, WhatsApp
+  novo e links das redes ok.
+- **Pendente:** a Action de atualização diária dos vídeos ainda não está
+  no repo. O token do GitHub aqui não tem a permissão `workflow`, então o
+  push de `.github/workflows/update-videos.yml` foi recusado. O arquivo
+  está pronto; para ativar, crie-o pelo site do GitHub em
+  `.github/workflows/update-videos.yml` com o conteúdo do arquivo local
+  de mesmo nome, ou reautorize o `gh` com a permissão `workflow`.
+  Até lá, `data/videos.json` é atualizado manualmente — o site continua
+  mostrando os últimos vídeos, só não atualiza sozinho.
 
 ## Vídeos sempre atualizados — como funciona
 
@@ -38,7 +38,8 @@ O YouTube tem RSS público, sem chave de API:
 `https://www.youtube.com/feeds/videos.xml?channel_id=UC9Tu4fLFJg42OkiFVKhmjgA`
 (canal “Ponto de Cultura OVBA”).
 
-A Action `.github/workflows/update-videos.yml` roda todo dia às 09h
+A Action `.github/workflows/update-videos.yml` (quando ativada, ver
+“Publicado” acima) roda todo dia às 09h
 (Brasília), lê esse RSS e atualiza `data/videos.json` com os 4 vídeos
 mais recentes. O site lê o JSON local — sem CORS, sem chave, sem
 depender de serviço de terceiro. Para testar agora: Actions > Run workflow.
