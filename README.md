@@ -65,9 +65,13 @@ raspar `instagram.com` é bloqueado. O automático só funciona com:
    `{"photos": [{"caption": "...", "url": "https://www.instagram.com/p/...", "img": "https://...jpg"}]}`.
 
 Enquanto não houver esse token, `data/photos.json` é atualizado manualmente
-a cada post (copiar link + imagem de capa) — já está preenchido com os
-4 posts mais recentes conferidos em 08/12/2026, e o site mostra esses
-cartões com link direto para cada post no Instagram.
+a cada post — já está preenchido com os 4 posts mais recentes conferidos
+em 08/12/2026, com a foto de cada post salva em `assets/instagram/` e o
+cartão com link direto para o post no Instagram. Para adicionar um post
+novo: baixe a imagem de capa do post, salve em `assets/instagram/`,
+adicione uma entrada no início de `data/photos.json` (`title` curto,
+`caption`, `url`, `img`, `d`, `type`) e suba — o site mostra os 4
+primeiros da lista.
 
 ## Links das redes no site — conferidos
 
