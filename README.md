@@ -13,6 +13,18 @@ Single-file (`index.html`) + dados em `data/`, pronto para GitHub Pages.
 - Vídeos: `index.html` lê `data/videos.json` e mostra os 4 últimos vídeos
   do canal. Se o JSON falhar, usa os 4 últimos reais como reserva
   (Violerim / Projeto Culturando OVBA, jul/2026).
+- YouTube em modal: qualquer link de vídeo abre um modal no site, sem sair
+  para o YouTube; no modal há “só ouvir em segundo plano”.
+- Só ouvir: botão “▶ só ouvir as últimas do YouTube” toca as 4 últimas
+  publicações do canal em sequência numa barra fixa no rodapé (pausar,
+  próxima, ver vídeo, fechar), enquanto a pessoa navega no site.
+- Repertório: cada música tem “▶ ouvir 30s” (prévia de referência no
+  iTunes, não gravação da OVBA) e link do vídeo no YouTube; “ouvir todas
+  no YouTube” abre a playlist das 8 em modal.
+- Menu (programa): além dos 3 temas, tamanho da letra de 85% a 130%
+  (A− / A+, salvo no aparelho).
+- Fotos: `data/photos.json` e `data/videos.json` são buscados com
+  `?v=20261208e` para o celular não servir a versão antiga em cache.
 - Fotos: `index.html` lê `data/photos.json`, já preenchido com os 4 posts
   mais recentes do @ovba.atibaia conferidos em 08/12/2026 —
   ver “Instagram” abaixo.
