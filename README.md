@@ -52,6 +52,12 @@ Single-file (`index.html`) + dados em `data/`, pronto para GitHub Pages.
 - Site no ar: https://ederdandan.github.io/ovba-v1/ — conferido em 08/12/2026,
   HTTP 200, `data/videos.json` e `data/photos.json` retornando, WhatsApp
   novo e links das redes ok.
+- **Decisão em 08/12/2026:** atualizações ficam manuais por enquanto (vídeos
+  do YouTube e posts do Instagram). Quando sair vídeo/post/evento novo, é
+  só avisar que eu atualizo `data/videos.json` / `data/photos.json` /
+  `data/events.json`. As Actions prontas estão guardadas em
+  `update-videos-workflow.yml` e `update-instagram-workflow.yml` para
+  ativar no futuro.
 - **Pendente:** a Action de atualização diária dos vídeos ainda não está
   no repo. O token do GitHub aqui não tem a permissão `workflow`, então o
   push de `.github/workflows/update-videos.yml` foi recusado. O arquivo
