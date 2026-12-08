@@ -41,7 +41,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
 .rose{position:fixed;top:16px;left:16px;z-index:80;width:64px;height:64px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--paper);color:var(--pink);box-shadow:0 8px 24px rgba(0,0,0,.35);display:grid;place-items:center;transition:transform .3s}
 .rose:hover{transform:rotate(25deg)}
 .rose svg{width:56px;height:56px}
-.rose span{position:absolute;top:70px;font:700 17px "Caveat",cursive;color:var(--ink);white-space:nowrap;text-shadow:0 1px 6px var(--bg)}
+.rose span{position:absolute;top:70px;font:900 19px var(--fb);letter-spacing:.12em;color:var(--ink);white-space:nowrap;text-shadow:0 1px 6px var(--bg)}
 .now{position:fixed;top:24px;right:18px;z-index:70;font:700 20px/1 "Caveat",cursive;color:var(--ink);background:color-mix(in srgb,var(--bg) 75%,transparent);padding:8px 14px;border-radius:4px;transition:opacity .3s}
 .now b{color:var(--acc);font-weight:700}
 @media(max-width:600px){.now{display:none}.rose{width:56px;height:56px}.rose svg{width:48px;height:48px}.rose span{top:60px}}
@@ -72,7 +72,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
 </style>
 <button class="rose" id="roseBtn" aria-expanded="false" aria-controls="prog" aria-label="Abrir o programa (menu)">
   <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 3"/><circle cx="30" cy="30" r="21" fill="none" stroke="var(--acc)" stroke-width="4"/><circle cx="30" cy="30" r="14" fill="currentColor"/><path d="M22 27h16M22 31h16M22 35h16" stroke="var(--paper)" stroke-width="1.6"/></svg>
-  <span>programa</span>
+  <span>MENU</span>
 </button>
 <div class="now" id="now" aria-live="polite"><b>Abertura</b></div>
 
@@ -136,6 +136,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
   </div>
   <div style="position:relative">
     <div class="links">
+      <a href="#" id="heroListen" style="font-size:clamp(26px,3vw,34px)">▶ ouvir agora</a>
       <a href="https://www.youtube.com/@ovba.atibaia" target="_blank" rel="noopener">assista no YouTube ↗</a>
       <a data-wa="show" href="#">leve a orquestra pra sua cidade ↗</a>
     </div>
@@ -192,7 +193,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
 .lado ol{margin:0;padding-left:1.4em}.lado li{padding:5px 0;border-bottom:1px dotted var(--mute)}
 .lado li span{display:block;font-size:14px;color:var(--mute)}
 .lado li .acts{display:flex;gap:16px;flex-wrap:wrap;margin-top:2px}
-.lado li .acts button,.lado li .acts a{font:700 19px "Caveat",cursive;color:var(--acc);background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline dotted;min-height:36px}
+.lado li .acts button,.lado li .acts a{font:700 22px "Caveat",cursive;color:var(--acc);background:none;border:0;padding:8px 0;cursor:pointer;text-decoration:underline dotted;min-height:48px}
 .lado li .acts button[aria-pressed=true]{color:var(--red)}
 .filme{margin-top:70px;background:#0d0d0d;padding:26px 0;position:relative}
 .filme::before,.filme::after{content:"";position:absolute;left:0;right:0;height:12px;background:repeating-linear-gradient(90deg,transparent 0 10px,#eee 10px 22px,transparent 22px 34px)}
@@ -400,15 +401,20 @@ dialog::backdrop{background:rgba(10,5,2,.65)}
 .yt-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 #ytModal{max-width:min(860px,94vw)}
 #ytModal .row a{font:700 24px "Caveat",cursive;color:var(--red);text-decoration:none;border-bottom:3px solid var(--red)}
-#audioBar{position:fixed;left:0;right:0;bottom:0;z-index:75;background:var(--paper);color:var(--pink);display:flex;gap:12px;align-items:center;padding:10px max(14px,4vw);box-shadow:0 -8px 30px rgba(0,0,0,.35)}
+#audioBar{position:fixed;left:0;right:0;bottom:0;z-index:75;background:var(--paper);color:var(--pink);display:flex;flex-direction:column;gap:8px;padding:12px max(14px,4vw) calc(12px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.35)}
 #audioBar[hidden]{display:none}
+.ab-top{display:flex;gap:12px;align-items:center}
 #audioPlayer{flex:none;width:96px;height:54px;background:#000}
 #audioPlayer iframe{width:100%;height:100%;border:0}
 .ab-info{flex:1;min-width:0}
-.ab-info b{display:block;font:700 20px/1.2 "Caveat",cursive;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ab-info span{font-size:13px;color:var(--mute)}
-#audioBar button{flex:none;background:none;border:0;border-bottom:2px solid var(--red);color:var(--red);font:700 20px "Caveat",cursive;cursor:pointer;min-height:44px;padding:2px 4px}
-body.listening .selo{bottom:88px}
+.ab-info b{display:block;font:700 23px/1.15 "Caveat",cursive}
+.ab-info span{font-size:15px;color:var(--mute)}
+#audioClose{flex:none;width:52px;height:52px;font:700 34px/1 "Caveat",cursive;color:var(--pink);background:none;border:2px solid var(--pink);border-radius:50%;cursor:pointer}
+.ab-controls{display:flex;gap:10px}
+.ab-controls button{flex:1;min-height:56px;padding:8px 6px;font:700 22px "Caveat",cursive;color:var(--paper);background:var(--red);border:0;border-radius:6px;cursor:pointer}
+.ab-controls button:nth-child(2){background:var(--pink)}
+body.listening{padding-bottom:170px}
+body.listening .selo{display:none}
 </style>
 <footer class="bis" id="contato" data-act="Bis!">
   <p class="hand" style="color:#e9cfa0">Fim do programa. Mas o público pede…</p>
@@ -436,12 +442,16 @@ body.listening .selo{bottom:88px}
   </div>
 </dialog>
 <div id="audioBar" hidden>
-  <div id="audioPlayer"></div>
-  <div class="ab-info"><b id="audioTitle">OVBA no YouTube</b><span>últimas publicações · só ouvir</span></div>
-  <button type="button" id="audioToggle" aria-label="Pausar ou continuar">❚❚</button>
-  <button type="button" id="audioNext">próxima →</button>
-  <button type="button" id="audioWatch">ver vídeo</button>
-  <button type="button" id="audioClose" aria-label="Parar e fechar">×</button>
+  <div class="ab-top">
+    <div id="audioPlayer"></div>
+    <div class="ab-info"><b id="audioTitle">OVBA no YouTube</b><span>últimas publicações · só ouvir</span></div>
+    <button type="button" id="audioClose" aria-label="Parar e fechar">×</button>
+  </div>
+  <div class="ab-controls">
+    <button type="button" id="audioToggle" aria-label="Pausar ou continuar">❚❚ Pausar</button>
+    <button type="button" id="audioNext">Próxima →</button>
+    <button type="button" id="audioWatch">Ver vídeo</button>
+  </div>
 </div>
 <dialog id="release" aria-labelledby="relTitle">
   <div class="dlg">
@@ -632,13 +642,13 @@ ytDlg.addEventListener('close',()=>{ytFrame.src=''});
 let ytApiPromise=null,ytPlayer=null;
 const loadYtApi=()=>{if(window.YT&&window.YT.Player)return Promise.resolve(true);if(ytApiPromise)return ytApiPromise;ytApiPromise=new Promise(res=>{const to=setTimeout(()=>res(false),6000);window.onYouTubeIframeAPIReady=()=>{clearTimeout(to);res(true)};const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{clearTimeout(to);res(false)};document.head.appendChild(s)});return ytApiPromise};
 window.__pauseYt=()=>{if(ytPlayer)ytPlayer.pauseVideo()};
-const startAudio=async(ids,titles,idx)=>{stopPreview();closeYtModal();document.body.classList.add('listening');$('#audioBar').hidden=false;$('#audioTitle').textContent=titles[idx]||'OVBA no YouTube';$('#audioToggle').textContent='❚❚';const ok=await loadYtApi();if(ok&&window.YT&&window.YT.Player){if(ytPlayer){ytPlayer.loadPlaylist(ids,idx)}else{ytPlayer=new YT.Player('audioPlayer',{height:'54',width:'96',videoId:ids[idx],playerVars:{autoplay:1,rel:0,modestbranding:1,playsinline:1},events:{onReady:ev=>ev.target.playVideo(),onStateChange:ev=>{if(ev.data===YT.PlayerState.PLAYING){$('#audioToggle').textContent='❚❚';const d=ytPlayer.getVideoData();if(d&&d.title)$('#audioTitle').textContent=d.title}if(ev.data===YT.PlayerState.PAUSED)$('#audioToggle').textContent='▶'}}})}}else{$('#audioPlayer').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+ids[idx]+'?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>'}};
+const startAudio=async(ids,titles,idx)=>{stopPreview();closeYtModal();document.body.classList.add('listening');$('#audioBar').hidden=false;$('#audioTitle').textContent=titles[idx]||'OVBA no YouTube';$('#audioToggle').textContent='❚❚ Pausar';const ok=await loadYtApi();if(ok&&window.YT&&window.YT.Player){if(ytPlayer){ytPlayer.loadPlaylist(ids,idx)}else{ytPlayer=new YT.Player('audioPlayer',{height:'54',width:'96',videoId:ids[idx],playerVars:{autoplay:1,rel:0,modestbranding:1,playsinline:1},events:{onReady:ev=>ev.target.playVideo(),onStateChange:ev=>{if(ev.data===YT.PlayerState.PLAYING){$('#audioToggle').textContent='❚❚ Pausar';const d=ytPlayer.getVideoData();if(d&&d.title)$('#audioTitle').textContent=d.title}if(ev.data===YT.PlayerState.PAUSED)$('#audioToggle').textContent='▶ Ouvir'}}})}}else{$('#audioPlayer').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+ids[idx]+'?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>'}};
 $('#ytListen').addEventListener('click',()=>startAudio(ytCurrent.ids,ytCurrent.titles,ytCurrent.idx));
 $('#audioToggle').addEventListener('click',()=>{if(!ytPlayer)return;if(ytPlayer.getPlayerState()===YT.PlayerState.PLAYING)ytPlayer.pauseVideo();else ytPlayer.playVideo()});
 $('#audioNext').addEventListener('click',()=>{if(ytPlayer)ytPlayer.nextVideo()});
 $('#audioWatch').addEventListener('click',()=>{if(!ytPlayer)return;const d=ytPlayer.getVideoData();if(d&&d.video_id)openYtModal([d.video_id],[d.title||'Assistir no YouTube'],0)});
 $('#audioClose').addEventListener('click',()=>{if(ytPlayer)ytPlayer.stopVideo();$('#audioBar').hidden=true;document.body.classList.remove('listening')});
-document.addEventListener('click',e=>{const a=e.target.closest('a.yt-link');if(a){e.preventDefault();openYtModal([a.dataset.yt],[a.dataset.ytTitle||a.textContent.trim()],0);return}const all=e.target.closest('#listenAll');if(all){e.preventDefault();openYtModal(all.dataset.ytPlaylist.split(','),REP.map(r=>r[0]),0);return}const latest=e.target.closest('#listenLatest');if(latest){e.preventDefault();const vids=(window.__latest&&window.__latest.length?window.__latest:VIDEOS_FALLBACK);startAudio(vids.map(v=>v.id),vids.map(v=>v.t),0)}});
+document.addEventListener('click',e=>{const a=e.target.closest('a.yt-link');if(a){e.preventDefault();openYtModal([a.dataset.yt],[a.dataset.ytTitle||a.textContent.trim()],0);return}const all=e.target.closest('#listenAll');if(all){e.preventDefault();openYtModal(all.dataset.ytPlaylist.split(','),REP.map(r=>r[0]),0);return}const latest=e.target.closest('#listenLatest')||e.target.closest('#heroListen');if(latest){e.preventDefault();const vids=(window.__latest&&window.__latest.length?window.__latest:VIDEOS_FALLBACK);startAudio(vids.map(v=>v.id),vids.map(v=>v.t),0)}});
 
 $('#yr').textContent=new Date().getFullYear();
 bindWA();
