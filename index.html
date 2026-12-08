@@ -280,6 +280,14 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
 .evcard p{font-size:15px;margin:0 0 8px}
 .evcard .go{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
 .evcard .go a{font:700 22px "Caveat",cursive;color:var(--red);border-bottom:2px solid var(--red);text-decoration:none}
+/* Integrantes */
+.mem-sec{background:var(--bg2)}
+.memgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:22px 12px;margin-top:36px}
+.mem{background:none;border:0;cursor:pointer;padding:0;color:var(--fg)}
+.mem .ph{width:96px;height:96px;border-radius:50%;margin:0 auto 8px;overflow:hidden;background:var(--acc);display:grid;place-items:center;font:400 34px "Rye",serif;color:var(--paper);box-shadow:0 8px 18px rgba(0,0,0,.3)}
+.mem .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.mem b{display:block;font:700 20px/1.1 "Caveat",cursive}
+.mem span{font-size:14px;color:var(--mute)}
 .cad{background:var(--paper) linear-gradient(90deg,transparent calc(max(5vw,18px) + 46px),rgba(200,40,40,.45) calc(max(5vw,18px) + 46px) calc(max(5vw,18px) + 48px),transparent 0);color:var(--pink)}
 .cad::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 33px,rgba(70,110,170,.25) 33px 34px);pointer-events:none}
 .cad .in{position:relative;padding-left:60px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px}
@@ -344,6 +352,16 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
 .folha b{display:block;font:400 22px "Rye",serif;margin-bottom:6px}
 @media(max-width:700px){.ingresso{grid-template-columns:1fr}.ing-main{border-right:0;border-bottom:3px dashed color-mix(in srgb,var(--pink) 40%,transparent);-webkit-mask:none;mask:none}.ing-stub{-webkit-mask:none;mask:none;flex-direction:row}.ing-stub .num{writing-mode:horizontal-tb}}
 </style>
+<section class="act mem-sec" id="integrantes" data-act="Quem faz a OVBA">
+  <div class="in">
+    <p class="hand">Quem faz a OVBA</p>
+    <h2>Os violeiros e as vozes</h2>
+    <p>Toque numa foto para ver maior. As fotos são as do site original da OVBA.</p>
+    <div class="memgrid" id="memgrid"></div>
+    <p class="note" style="margin-top:26px"><a href="https://www.ovba.com.br/integrantes" target="_blank" rel="noopener">ver os integrantes no site original ↗</a></p>
+  </div>
+</section>
+
 <section class="act ct" id="contratar" data-act="Bastidores · Contratar">
   <div class="in">
     <p class="hand">Bastidores</p>
@@ -615,7 +633,7 @@ $('#lado').addEventListener('click',e=>{const b=e.target.closest('.play');if(!b)
    que lê o RSS público do YouTube e grava data/videos.json. Sem chave de API. */
 const VIDEOS_FALLBACK=[{id:'2qXk-Lxwx4s',t:'A Barata Diz que Tem | Violerim | Projeto Culturando OVBA',d:'2026-07-01'},{id:'GOCaVJFZgdM',t:'Peixe Vivo | Violerim | Projeto Culturando OVBA',d:'2026-07-01'},{id:'cWKjmMRLLlE',t:'Andorinha Preta | Violerim | Projeto Culturando OVBA',d:'2026-06-30'},{id:'33-WmsDl0rs',t:'Estória da Coca (Abóbora) | Violerim | Projeto Culturando OVBA',d:'2026-06-30'}];
 const renderVideos=VIDEOS=>{window.__latest=VIDEOS;$('#quadros').innerHTML=VIDEOS.map(v=>{const u='https://www.youtube.com/watch?v='+encodeURIComponent(v.id);const bg=` style="background-image:url(https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg)"`;return `<a class="quadro yt-link" href="${u}" data-yt="${esc(v.id)}" data-yt-title="${esc(v.t)}"${bg}><span>${esc(v.t)}</span></a>`}).join('')};
-const DATA_V='20261208f';
+const DATA_V='20261208g';
 fetch(`data/videos.json?v=${DATA_V}`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>renderVideos((j.videos||[]).slice(0,4))).catch(()=>renderVideos(VIDEOS_FALLBACK));
 /* FOTOS: o Instagram não tem feed público sem token. data/photos.json é atualizado
    manualmente (ou pela Action, quando houver token do Meta — ver README). Sem ele,
@@ -624,7 +642,8 @@ const IG_FALLBACK=[['ver as fotos mais recentes','var(--acc)',-4],['no palco','v
 const renderPhotos=PH=>{window.__photos=PH;$('#polas').innerHTML=PH.map((p,i)=>{const bg=p.img?` style="background-image:url(${p.img});background-size:cover;background-position:center"`:'';
 return `<a class="pola" href="#" data-photo="${i}" title="${esc(p.caption||p.t)}" style="--c:${p.c||'var(--acc)'};--r:${p.r||0}deg"><i${bg}></i><span>${esc(p.t)}</span></a>`}).join('')+`<p class="note" style="width:100%;text-align:center"><a href="https://www.instagram.com/ovba.atibaia" target="_blank" rel="noopener">mais no Instagram @ovba.atibaia →</a></p>`};
 const photoDlg=$('#photoModal');
-const openPhoto=i=>{const ph=(window.__photos||[])[i];if(!ph)return;$('#photoImg').src=ph.img||'';$('#photoImg').style.display=ph.img?'block':'none';$('#photoTitle').textContent=ph.t||'Foto do Instagram';$('#photoDate').textContent=ph.d?('publicado em '+ph.d):'';$('#photoDesc').textContent=ph.description||ph.caption||'';$('#photoLink').href=ph.url||'https://www.instagram.com/ovba.atibaia';try{photoDlg.showModal()}catch(e){photoDlg.setAttribute('open','')}};
+const showPhotoModal=o=>{$('#photoImg').src=o.img||'';$('#photoImg').style.display=o.img?'block':'none';$('#photoTitle').textContent=o.title||'Foto';$('#photoDate').textContent=o.sub||'';$('#photoDesc').textContent=o.desc||'';const l=$('#photoLink');l.href=o.link||'https://www.instagram.com/ovba.atibaia';l.textContent=o.linkText||'ver no Instagram ↗';l.style.display=o.link?'':'none';try{photoDlg.showModal()}catch(e){photoDlg.setAttribute('open','')}};
+const openPhoto=i=>{const ph=(window.__photos||[])[i];if(!ph)return;showPhotoModal({img:ph.img,title:ph.t,sub:ph.d?('publicado em '+ph.d):'',desc:ph.description||ph.caption||'',link:ph.url,linkText:'ver a publicação no Instagram ↗'})};
 document.addEventListener('click',e=>{const pola=e.target.closest('.pola');if(pola){e.preventDefault();openPhoto(+pola.dataset.photo)}});
 $('#photoClose').addEventListener('click',()=>photoDlg.close());
 photoDlg.addEventListener('click',e=>{if(e.target===photoDlg)photoDlg.close()});
@@ -642,6 +661,13 @@ $('#muro').innerHTML=ev.length?ev.map((e,k)=>{const [c,f]=COR[k%4];return `<a cl
 const EVENTS_FALLBACK=[{title:'Apresentação Violerim — OVBA na escola',date:'2026-12-18',time:'09h',place:'EMEF Rita Lourdes Cardoso de Almeida Alvim',address:'Estrada Fazenda Sul Brasil, s/nº – Bairro São Roque, Atibaia/SP',description:'Apresentação especial para os participantes do Projeto Culturando OVBA, levando a viola caipira para o ambiente escolar.',project:'Projeto Culturando OVBA · PNCV nº 048/2024',img:'assets/instagram/2026-11-23-violerim.jpg',instagram:'https://www.instagram.com/p/DgGCfIJB5TE/'}];
 const renderEvents=EV=>{const hoje2=new Date();hoje2.setHours(0,0,0,0);const fut=EV.map(e=>{const [y,m,d]=e.date.split('-').map(Number);return {...e,dt:new Date(y,m-1,d)}}).filter(e=>e.dt>=hoje2).sort((a,b)=>a.dt-b.dt);$('#evlist').innerHTML=fut.length?fut.map((e,k)=>{const dias=Math.round((e.dt-hoje2)/86400000);const quando=dias===0?'é hoje!':dias===1?'amanhã!':'faltam '+dias+' dias';return `<article class="evcard" style="--r:${[-1.5,1.5][k%2]}deg"><img src="${esc(e.img||'')}" alt="Cartaz: ${esc(e.title)}" loading="lazy"><div class="ev-body"><span class="count">${esc(quando)}</span><div class="ev-date">${String(e.dt.getDate()).padStart(2,'0')} de ${MES[e.dt.getMonth()]}</div><div class="ev-time">${esc(e.time||'')} · ${esc(e.place||'')}</div><h3>${esc(e.title)}</h3><p>${esc(e.description||'')}</p><p class="note">${esc(e.address||'')}</p>${e.project?`<p class="note">${esc(e.project)}</p>`:''}<div class="go"><a href="${wa('Olá, OVBA! Quero informações sobre “'+e.title+'” em '+e.dt.toLocaleDateString('pt-BR')+'.')}" target="_blank" rel="noopener">quero ir →</a><a href="${esc(e.instagram||'https://www.instagram.com/ovba.atibaia')}" target="_blank" rel="noopener">ver no Instagram ↗</a></div></div></article>`}).join(''):'<p class="hand">Nenhum evento confirmado no momento — acompanhe as novidades no Instagram @ovba.atibaia.</p>'};
 fetch(`data/events.json?v=${DATA_V}`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>renderEvents(j.events||[])).catch(()=>renderEvents(EVENTS_FALLBACK));
+
+/* ===== Integrantes (do site original: data/members.json) ===== */
+const thumb=u=>(u||'').replace('=w1280','=w400');
+const initials=n=>n.split(' ').map(w=>w[0]).filter(Boolean).slice(0,2).join('').toUpperCase();
+const renderMembers=M=>{window.__members=M;$('#memgrid').innerHTML=M.map((m,i)=>`<button type="button" class="mem" data-mem="${i}"><span class="ph"><img src="${thumb(m.img)}" alt="Foto de ${esc(m.name)}" loading="lazy" onerror="this.remove()">${esc(initials(m.name))}</span><b>${esc(m.name)}</b><span>${esc(m.role||'')}</span></button>`).join('')};
+fetch(`data/members.json?v=${DATA_V}`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>renderMembers(j.members||[])).catch(()=>{$('#memgrid').innerHTML='<p class="note">Não foi possível carregar as fotos agora — <a href="https://www.ovba.com.br/integrantes" target="_blank" rel="noopener">ver os integrantes no site original ↗</a></p>'});
+document.addEventListener('click',e=>{const mb=e.target.closest('.mem');if(mb){const m=(window.__members||[])[+mb.dataset.mem];if(m)showPhotoModal({img:m.img,title:m.name,sub:m.role||'',desc:'',link:m.instagram||'',linkText:m.instagram?'ver no Instagram ↗':''})}});
 
 /* ===== Carimbos ===== */
 const CAR=[['PONTO DE CULTURA · ATIBAIA SP ·','PONTO','var(--red)',-8],['UTILIDADE PÚBLICA · LEI 15.987/2015 ·','U.P.','var(--blue)',6],['PRÊMIO INEZITA BARROSO ·','2023','var(--green)',-4],['PROAC · ALDIR BLANC · PNCV ·','EDITAIS','var(--acc)',9]];
